@@ -16,7 +16,8 @@
 - GitHub repository подключён: `https://github.com/SpiriT-L/cv-portfolio`.
 - Создан Issue: [#11 — Настроить рабочий процесс CV Portfolio](https://github.com/SpiriT-L/cv-portfolio/issues/11).
 - Созданы связанные рабочие Issues: [#12 — синхронизировать production-ветку](https://github.com/SpiriT-L/cv-portfolio/issues/12), [#13 — настроить EmailJS variables](https://github.com/SpiriT-L/cv-portfolio/issues/13), [#14 — добавить тесты и accessibility smoke-check](https://github.com/SpiriT-L/cv-portfolio/issues/14).
-- Vercel-проект `cv-portfolio` связан с GitHub. Первый deployment от `main` завершился ошибкой, потому что в `main` отсутствуют `package.json` и исходный код.
+- Vercel-проект `cv-portfolio` связан с GitHub. Ветка `develop` синхронизирована с `main`; production deployment от commit `4c28828` завершился со статусом `READY`.
+- EmailJS variables `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` и `VITE_EMAILJS_PUBLIC_KEY` настроены в Vercel для `production`, `preview` и `development`; секретные значения не записываются в Git.
 - GitHub Project `CV Portfolio` должен быть связан с Issues и использоваться для статусов `Todo`, `In progress`, `In review`, `Done`; автоматическая проверка/создание Project в этой сессии не завершена из-за недоступного безопасного браузерного URL.
 
 ## Требования, которые нужно определить до разработки
