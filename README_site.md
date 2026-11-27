@@ -15,8 +15,9 @@
 - Зависимости установлены через `npm ci`; `npm run lint` и `npm run build` проходят локально.
 - GitHub repository подключён: `https://github.com/SpiriT-L/cv-portfolio`.
 - Создан Issue: [#11 — Настроить рабочий процесс CV Portfolio](https://github.com/SpiriT-L/cv-portfolio/issues/11).
+- Созданы связанные рабочие Issues: [#12 — синхронизировать production-ветку](https://github.com/SpiriT-L/cv-portfolio/issues/12), [#13 — настроить EmailJS variables](https://github.com/SpiriT-L/cv-portfolio/issues/13), [#14 — добавить тесты и accessibility smoke-check](https://github.com/SpiriT-L/cv-portfolio/issues/14).
 - Vercel-проект `cv-portfolio` связан с GitHub. Первый deployment от `main` завершился ошибкой, потому что в `main` отсутствуют `package.json` и исходный код.
-- GitHub Project `CV Portfolio` должен быть связан с Issue и использоваться для статусов `Todo`, `In progress`, `In review`, `Done`; состояние нужно проверить/дополнить через GitHub UI или доступный GitHub connector.
+- GitHub Project `CV Portfolio` должен быть связан с Issues и использоваться для статусов `Todo`, `In progress`, `In review`, `Done`; автоматическая проверка/создание Project в этой сессии не завершена из-за недоступного безопасного браузерного URL.
 
 ## Требования, которые нужно определить до разработки
 
