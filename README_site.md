@@ -18,7 +18,7 @@
 - Созданы связанные рабочие Issues: [#12 — синхронизировать production-ветку](https://github.com/SpiriT-L/cv-portfolio/issues/12), [#13 — настроить EmailJS variables](https://github.com/SpiriT-L/cv-portfolio/issues/13), [#14 — добавить тесты и accessibility smoke-check](https://github.com/SpiriT-L/cv-portfolio/issues/14).
 - Vercel-проект `cv-portfolio` связан с GitHub. Ветка `develop` синхронизирована с `main`; production deployment от commit `4c28828` завершился со статусом `READY`.
 - EmailJS variables `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` и `VITE_EMAILJS_PUBLIC_KEY` настроены в Vercel для `production`, `preview` и `development`; секретные значения не записываются в Git.
-- GitHub Project `CV Portfolio` должен быть связан с Issues и использоваться для статусов `Todo`, `In progress`, `In review`, `Done`; автоматическая проверка/создание Project в этой сессии не завершена из-за недоступного безопасного браузерного URL.
+- GitHub Project создан и связан с репозиторием: [CV Portfolio](https://github.com/users/SpiriT-L/projects/20). Issues #11–#14 добавлены на доску; #11–#13 имеют статус `Done`, #14 — `Todo`.
 
 ## Требования, которые нужно определить до разработки
 
