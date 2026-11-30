@@ -2,7 +2,7 @@ export const projects = [
   {
     title: 'ПРО красоту CRM',
     description: 'A CRM and online booking system for a beauty salon. Clients choose a service and book an available appointment. Staff manage appointments, specialist schedules, the service catalog, and payments from an admin dashboard.',
-    image: null,
+    image: '/projects/pro-krasotu.jpg',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
     link: 'https://pro-krasotu.vercel.app/',
     linkLabel: 'Open the salon website and online booking',
