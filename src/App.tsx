@@ -10,24 +10,22 @@ function PortfolioRoutes() {
 
   useEffect(() => {
     document.title = pathname === '/projects' ? 'All Projects | CV Portfolio' : 'CV Portfolio';
-    if (hash === '#projects') {
-      document.getElementById('projects')?.scrollIntoView();
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }
   }, [pathname, hash]);
 
   return (
-    <Routes>
-      <Route path='/projects' element={<main><Projects catalog /></main>} />
-      <Route path='/' element={
-      <div className='min-h-screen overflow-x-hidden'>
-        <Navbar />
-        <Main />
-        <Footer />
-      </div>
-      } />
-    </Routes>
+    <div className='min-h-screen overflow-x-hidden'>
+      <Navbar />
+      <Routes>
+        <Route path='/projects' element={<main><Projects catalog /></main>} />
+        <Route path='/' element={<Main />} />
+      </Routes>
+      <Footer />
+    </div>
   );
 }
 
