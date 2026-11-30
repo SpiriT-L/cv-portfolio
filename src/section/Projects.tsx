@@ -1,42 +1,23 @@
-import { AnimationButton } from '@/components/AnimationButton';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { featuredProjects, projects } from '@/data/projects';
 import { ArrowUpRight, Github } from 'lucide-react';
 
-const projects = [
-  {
-    title: 'REST Client App',
-    description: 'A lightweight alternative to Postman that allows you to send HTTP requests, manage headers, authentication, and request history.',
-    image: '/projects/rest-client-app.png',
-    tags: ['Next.js', 'TypeScript', 'Eslint', 'Vite', 'husky'],
-    link: 'https://rest-client-app-77.vercel.app/',
-    github: 'https://github.com/SpiriT-L/rest-client-app-77',
-  },
-  {
-    title: 'Weather App',
-    description: 'Weather App is a simple and user‑friendly service for checking real‑time weather conditions. The application displays up‑to‑date temperature, sky status, and atmospheric details. Its minimalist interface and atmospheric visuals create a pleasant experience, making weather checking quick and enjoyable.',
-    image: '/projects/weather-app.png',
-    tags: ['Next.js', 'TypeScript', 'Eslint', 'Vite', 'husky'],
-    link: 'https://weather-app-sooty-pi-18.vercel.app/',
-    github: 'https://github.com/SpiriT-L/weather-app',
-  },
-  {
-    title: 'Rick & Morty',
-    description: 'Rick and Morty App is an interactive React-based application powered by the Rick and Morty API. The service allows users to browse characters from the universe, navigate through pages, and view character images and names. The interface is clean and minimalistic, offering smooth and intuitive navigation. The project showcases API integration, routing, and component-driven architecture in React.',
-    image: '/projects/rick-morty.png',
-    tags: ['React', 'TypeScript', 'Eslint', 'Vite', 'husky'],
-    link: 'https://rs-react-app-l.netlify.app/',
-    github: 'https://github.com/SpiriT-L/rs-react-app',
-  },
-  {
-    title: 'Learning results App',
-    description: 'Learning Results is a simple application for tracking progress in learning various technologies. Users can view their current completion percentage, add new technologies, and provide titles and descriptions. The interface is clean and intuitive, making it easy to manage and update a personal learning list.',
-    image: '/projects/learning-results.png',
-    tags: ['JavaScript', 'CSS', 'HTML'],
-    link: 'https://spirit-l.github.io/learning-results/',
-    github: 'https://github.com/SpiriT-L/learning-results',
-  },
-];
+const technologies = [...new Set(projects.flatMap(project => project.tags))].sort();
 
-export const Projects = () => {
+export const Projects = ({ catalog = false }: { catalog?: boolean }) => {
+  const [query, setQuery] = useState('');
+  const [technology, setTechnology] = useState('');
+  const searchTerm = query.trim().toLowerCase();
+  const visibleProjects = catalog
+    ? projects.filter(project =>
+        (!technology || project.tags.includes(technology)) &&
+        [project.title, project.description, ...project.tags].some(value =>
+          value.toLowerCase().includes(searchTerm),
+        ),
+      )
+    : featuredProjects;
+
   return (
     <>
       <section id='projects' className='py-32 relative overflow-hidden'>
@@ -45,6 +26,14 @@ export const Projects = () => {
         <div className='absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl' />
         <div className='container mx-auto px-6 relative z-10'>
           <div className='text-center mx-auto max-w-3xl mb-16'>
+            {catalog ? (
+              <>
+                <Link to='/#projects' className='text-primary hover:underline'>
+                  ← Back to featured work
+                </Link>
+                <h1 className='text-4xl md:text-5xl font-bold mt-4'>All Projects</h1>
+              </>
+            ) : <>
             <span className='text-secondary-foreground text-sm font-medium tracking-wider uppercase'>
               Featured Work
             </span>
@@ -59,40 +48,70 @@ export const Projects = () => {
               A selection of my recent work, from complex web applications to
               innovative tools that solve real-world problems.
             </p>
+            </>}
           </div>
+          {catalog && (
+            <div className='flex flex-wrap gap-4 mb-8'>
+              <label className='flex flex-col gap-2 flex-1 min-w-48'>
+                Search projects
+                <input type='search' value={query} onChange={event => setQuery(event.target.value)}
+                  className='rounded-lg bg-surface border border-border px-4 py-2' />
+              </label>
+              <label className='flex flex-col gap-2'>
+                Technology
+                <select value={technology} onChange={event => setTechnology(event.target.value)}
+                  className='rounded-lg bg-surface border border-border px-4 py-2'>
+                  <option value=''>All technologies</option>
+                  {technologies.map(tag => <option key={tag}>{tag}</option>)}
+                </select>
+              </label>
+              <p role='status' className='w-full text-muted-foreground'>
+                {visibleProjects.length ? `${visibleProjects.length} projects found` : 'No projects match your filters.'}
+              </p>
+            </div>
+          )}
           {/* project grid */}
           <div className='grid md:grid-cols-2 gap-8'>
-            {projects.map((project, index) => (
+            {visibleProjects.map((project, index) => (
               <div
-                key={index}
+                key={project.title}
                 className='group glass rounded-2xl overflow-hidden animate-fade-in md:span-1'
                 style={{ animationDelay: `${(index + 1) * 200}ms` }}
               >
                 <div className='relative overflow-hidden aspect-video'>
-                  <img
+                  {project.image ? <img
+                    loading='lazy'
                     src={project.image}
                     alt={project.title}
                     className='w-full h-full object-cover transition-transform duration-700 group-hover:scale-110'
-                  />
+                  /> : (
+                    <div className='flex h-full flex-col justify-center gap-3 bg-linear-to-br from-surface via-card to-primary/20 px-8 text-foreground'>
+                      <span className='text-xs font-medium uppercase tracking-widest text-primary'>Salon CRM</span>
+                      <span className='text-3xl font-semibold'>ПРО красоту</span>
+                      <span className='text-sm text-muted-foreground'>Online booking · Appointment management</span>
+                    </div>
+                  )}
                   <div className='absolute inset-0 bg-linear-to-t from-card via-card/50 to-transparent opacity-60' />
                   {/* overlay links */}
-                  <div className='absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300'>
+                  <div className='absolute inset-0 flex items-center justify-center gap-4 opacity-100 md:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300'>
                     <a
                       href={project.link}
+                      aria-label={project.linkLabel ?? `Open ${project.title} demo`}
                       target='_blank'
                       rel='noopener noreferrer'
                       className='p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-colors duration-300'
                     >
                       <ArrowUpRight className='w-5 h-5' />
                     </a>
-                    <a
+                    {project.github && <a
                       href={project.github}
+                      aria-label={`View ${project.title} on GitHub`}
                       target='_blank'
                       rel='noopener noreferrer'
                       className='p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-colors duration-300'
                     >
                       <Github />
-                    </a>
+                    </a>}
                   </div>
                 </div>
 
@@ -121,12 +140,12 @@ export const Projects = () => {
               </div>
             ))}
           </div>
-          <div className='text-center mt-12 animate-fade-in animation-delay-500'>
-            <AnimationButton>
+          {!catalog && <div className='text-center mt-12 animate-fade-in animation-delay-500'>
+            <Link to='/projects' className='inline-flex items-center gap-2 rounded-full border border-border px-8 py-4 text-lg font-medium hover:border-primary focus-visible:ring-2 focus-visible:ring-primary'>
               View All Projects
-              <ArrowUpRight className='w-5 h-5' />
-            </AnimationButton>
-          </div>
+              <span aria-hidden='true'>→</span>
+            </Link>
+          </div>}
         </div>
       </section>
     </>
