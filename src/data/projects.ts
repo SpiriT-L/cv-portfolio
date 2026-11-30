@@ -1,5 +1,14 @@
 export const projects = [
   {
+    title: 'ПРО красоту CRM',
+    description: 'A CRM and online booking system for a beauty salon. Clients choose a service and book an available appointment. Staff manage appointments, specialist schedules, the service catalog, and payments from an admin dashboard.',
+    image: null,
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
+    link: 'https://pro-krasotu.vercel.app/',
+    linkLabel: 'Open the salon website and online booking',
+    github: null,
+  },
+  {
     title: 'REST Client App',
     description: 'A lightweight alternative to Postman that allows you to send HTTP requests, manage headers, authentication, and request history.',
     image: '/projects/rest-client-app.png',

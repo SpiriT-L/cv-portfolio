@@ -74,30 +74,36 @@ export const Projects = ({ catalog = false }: { catalog?: boolean }) => {
           <div className='grid md:grid-cols-2 gap-8'>
             {visibleProjects.map((project, index) => (
               <div
-                key={project.github}
+                key={project.title}
                 className='group glass rounded-2xl overflow-hidden animate-fade-in md:span-1'
                 style={{ animationDelay: `${(index + 1) * 200}ms` }}
               >
                 <div className='relative overflow-hidden aspect-video'>
-                  <img
+                  {project.image ? <img
                     loading='lazy'
                     src={project.image}
                     alt={project.title}
                     className='w-full h-full object-cover transition-transform duration-700 group-hover:scale-110'
-                  />
+                  /> : (
+                    <div className='flex h-full flex-col justify-center gap-3 bg-linear-to-br from-surface via-card to-primary/20 px-8 text-foreground'>
+                      <span className='text-xs font-medium uppercase tracking-widest text-primary'>Salon CRM</span>
+                      <span className='text-3xl font-semibold'>ПРО красоту</span>
+                      <span className='text-sm text-muted-foreground'>Online booking · Appointment management</span>
+                    </div>
+                  )}
                   <div className='absolute inset-0 bg-linear-to-t from-card via-card/50 to-transparent opacity-60' />
                   {/* overlay links */}
                   <div className='absolute inset-0 flex items-center justify-center gap-4 opacity-100 md:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300'>
                     <a
                       href={project.link}
-                      aria-label={`Open ${project.title} demo`}
+                      aria-label={project.linkLabel ?? `Open ${project.title} demo`}
                       target='_blank'
                       rel='noopener noreferrer'
                       className='p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-colors duration-300'
                     >
                       <ArrowUpRight className='w-5 h-5' />
                     </a>
-                    <a
+                    {project.github && <a
                       href={project.github}
                       aria-label={`View ${project.title} on GitHub`}
                       target='_blank'
@@ -105,7 +111,7 @@ export const Projects = ({ catalog = false }: { catalog?: boolean }) => {
                       className='p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-colors duration-300'
                     >
                       <Github />
-                    </a>
+                    </a>}
                   </div>
                 </div>
 
